@@ -2,15 +2,25 @@
 Subprocess support
 ==================
 
-Subprocess support was removed in pytest-cov 7.0 due to various complexities resulting from coverage's own subprocess support.
-To migrate you should change your coverage config to have at least this:
+Before pytest-cov 7.0, pytest-cov collected coverage from Python subprocesses automatically.
+Starting with 7.0, subprocess coverage is opt-in through coverage.py. To keep measuring subprocesses, enable the
+subprocess patch in the coverage configuration file used by pytest-cov.
+
+In :file:`.coveragerc`:
 
 .. code-block:: ini
 
     [run]
     patch = subprocess
 
-Or if you use pyproject.toml:
+In :file:`setup.cfg` or :file:`tox.ini`, use the ``coverage:`` section prefix:
+
+.. code-block:: ini
+
+    [coverage:run]
+    patch = subprocess
+
+In :file:`pyproject.toml`:
 
 .. code-block:: toml
 
